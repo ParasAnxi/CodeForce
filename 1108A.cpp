@@ -40,15 +40,12 @@ void solve() {
   cout << a << ' ' << b << '\n';
 }
 int main() {
-  // freopen("input.txt", "r", stdin);
+  // freopen("input.txt", "vR", stdin);
   // freopen("output.txt", "w", stdout);
   ios::sync_with_stdio(0);
   cin.tie(NULL);
   int t;
   cin >> t;
-  if (!(cin >> t)) {
-    return 0;
-  }
   while (t--) {
     solve();
   }
