@@ -49,7 +49,6 @@ void solve() {
       ans = max(ans, curr);
     }
   }
-
   cout << ans << '\n';
 }
 int main() {
@@ -57,11 +56,11 @@ int main() {
   // freopen("output.txt", "w", stdout);
   ios::sync_with_stdio(0);
   cin.tie(NULL);
-  // int t;
-  // cin >> t;
-  // while (t--) {
-  //   solve();
-  // }
-  solve();
+  int t;
+  cin >> t;
+  while (t--) {
+    solve();
+  }
+  // solve();
   return 0;
 }
