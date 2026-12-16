@@ -35,14 +35,14 @@ using umci = unordered_map<char, int>;
 void solve() {
   int n;
   cin >> n;
-  for (int i = 0; i < n; i++) {
-    string s(2 * n, ')');
-    for (int j = 0; j < n - i; j++) {
-      s[j] = '(';
+  for (int k = 0; k < n; k++) {
+    string s;
+    for (int i = 0; i < k; i++) {
+      s += "()";
     }
-    for (int j = n; j < 2 * n - i; j++) {
-      s[j] = '(';
-    }
+    int rem = n - k;
+    s.append(rem, '(');
+    s.append(rem, ')');
     cout << s << '\n';
   }
 }
