@@ -31,17 +31,14 @@ using umci = unordered_map<char, int>;
 #define MOD 1000000007
 #define INF 1000000000LL
 #define LMOD 1000000000000000007LL
-
 void solve() {
   int n;
   cin >> n;
-  for (int i = 2; i <= n; i += 2) {
-    cout << i << " ";
+  cout << 1;
+  for (int i = 3; i <= n; i++) {
+    cout << ' ' << i;
   }
-  for (int i = 1; i <= n; i += 2) {
-    cout << i << " ";
-  }
-  cout << "\n";
+  cout << ' ' << 2 << '\n';
 }
 int main() {
   // freopen("input.txt", "vR", stdin);
