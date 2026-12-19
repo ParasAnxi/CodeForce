@@ -1,3 +1,6 @@
+#include <bits/stdc++.h>
+using namespace std;
+
 using ll = long long;
 using ull = unsigned long long;
 using ld = long double;
@@ -19,41 +22,44 @@ using pis = pair<int, string>;
 using vs = vector<string>;
 using mii = map<int, int>;
 using mll = map<ll, ll>;
-using pli = pair<ll, int>;
 using umii = unordered_map<int, int>;
 using umcvi = unordered_map<char, vi>;
-using umsi = unordered_map<string, int>;
-using mivi = map<int, vi>;
 using umci = unordered_map<char, int>;
 #define pb push_back
+#define MAX_N 200001
+#define MAX_L 18
 #define MOD 1000000007
+#define INF 1000000000LL
 #define LMOD 1000000000000000007LL
-class Solution {
-public:
-  int minimumAverageDifference(vector<int> &nums) {
-    ll sum = 0;
-    int n = nums.size();
-    if (n == 1)
-      return 0;
-    for (auto i : nums) {
-      sum += i;
+
+void solve() {
+  int n;
+  cin >> n;
+  vector<int> vF(102, 0);
+  for (int i = 0; i < n; i++) {
+    int x;
+    cin >> x;
+    if (x <= 101) {
+      vF[x]++;
     }
-    int ans = 0, mini = INT_MAX;
-    ll sS = 0;
-    for (int i = 1; i <= n; i++) {
-      sS += nums[i - 1];
-      ll eS = sum - sS;
-      int avg = 0;
-      if (n - i == 0) {
-        avg = sS / i;
-      } else {
-        avg = abs((sS / i) - (eS / (n - i)));
-      }
-      if (avg < mini) {
-        mini = avg;
-        ans = i - 1;
-      }
-    }
-    return ans;
   }
-};
+  int ans = 0;
+  while (vF[ans] > 0) {
+    ++ans;
+  }
+
+  cout << ans << '\n';
+}
+int main() {
+  // freopen("input.txt", "vR", stdin);
+  // freopen("output.txt", "w", stdout);
+  ios::sync_with_stdio(0);
+  cin.tie(NULL);
+  int t;
+  cin >> t;
+  while (t--) {
+    solve();
+  }
+  // solve();
+  return 0;
+}
