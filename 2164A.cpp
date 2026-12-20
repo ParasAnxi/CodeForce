@@ -42,17 +42,17 @@ void solve() {
   ll x;
   cin >> x;
 
-  ll mini = min(vI[0], vI[n - 1]);
-  ll maxi = max(vI[0], vI[n - 1]);
+  ll mini = *min_element(vI.begin(), vI.end());
+  ll maxi = *max_element(vI.begin(), vI.end());
 
-  if (x >= mini && x <= maxi) {
+  if (mini <= x && x <= maxi) {
     cout << "YES\n";
   } else {
     cout << "NO\n";
   }
 }
 int main() {
-  // freopen("input.txt", "r", stdin);
+  // freopen("input.txt", "vR", stdin);
   // freopen("output.txt", "w", stdout);
   ios::sync_with_stdio(0);
   cin.tie(NULL);
