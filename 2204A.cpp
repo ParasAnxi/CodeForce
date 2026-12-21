@@ -34,22 +34,29 @@ using umci = unordered_map<char, int>;
 
 void solve() {
   int n;
-  cin >> n;
   string s;
-  cin >> s;
-  int count = 0;
+  cin >> n >> s;
+  vector<bool> vis(n, false);
+  int curr = 0;
+  vis[curr] = true;
   for (int i = 0; i < n; i++) {
-    if (s[i] == 'R') {
-      count++;
+    if (s[curr] == 'R') {
+      ++curr;
     } else {
-      break;
+      --curr;
+    }
+    vis[curr] = true;
+  }
+  int ans = 0;
+  for (bool i : vis) {
+    if (i) {
+      ans++;
     }
   }
-  cout << count << "\n";
+  cout << ans << '\n';
 }
-
 int main() {
-  // freopen("input.txt", "r", stdin);
+  // freopen("input.txt", "vR", stdin);
   // freopen("output.txt", "w", stdout);
   ios::sync_with_stdio(0);
   cin.tie(NULL);
