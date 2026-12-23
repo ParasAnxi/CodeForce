@@ -39,23 +39,24 @@ void solve() {
   for (int i = 0; i < n; i++) {
     cin >> vI[i];
   }
-  int maxi = 0;
+  sort(vI.begin(), vI.end());
+  int ans = n;
   for (int i = 0; i < n; i++) {
-    int cnt = 0;
-    for (int j = 0; j < n; j++) {
-      if (vI[j] == vI[i]) {
-        cnt++;
-      }
-    }
-    if (cnt > maxi) {
-      maxi = cnt;
+    int l = lower_bound(vI.begin(), vI.end(), vI[i]) - vI.begin();
+    int r = vI.end() - upper_bound(vI.begin(), vI.end(), vI[i]);
+    ans = min(ans, max(l, r));
+  }
+  for (int i = 0; i + 1 < n; i++) {
+    if (vI[i + 1] - vI[i] >= 2) {
+      int l = i + 1;
+      int r = n - 1 - i;
+      ans = min(ans, max(l, r));
     }
   }
-  cout << (n - maxi + 1) / 2 << "\n";
+  cout << ans << '\n';
 }
-
 int main() {
-  // freopen("input.txt", "r", stdin);
+  // freopen("input.txt", "vR", stdin);
   // freopen("output.txt", "w", stdout);
   ios::sync_with_stdio(0);
   cin.tie(NULL);
